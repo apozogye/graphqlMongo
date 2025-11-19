@@ -1,0 +1,103 @@
+Ejemplos  GraphQl con Mongo cloud
+
+Base de datos mongodb en la nube
+const URI = 'mongodb+srv://agpozo14_db_user:U3yOL4SRDFP3SNTi@cluster0.q2ujaqg.mongodb.net/usuarios_db?appName=Cluster0';  
+
+Listar Empleados (página 1, 5 por página)
+puedes utilizar page: 1, limit: 5
+Puede usar cualquier campo p filtrar desde nombre hasta sueldo
+query {
+  empleados(limit: 100) {
+    totalCount
+    items {
+      id
+      nombre
+      cargo
+      departamento
+      sueldo
+    }
+  }
+}
+
+
+Buscar por ID
+
+query {
+  empleado(id: "691cedaecbdc0307ef18e962") {
+    id
+    nombre
+    cargo
+    sueldo
+  }
+}
+
+
+
+Filtrar por nombre (contiene "juan") y departamento "IT"
+query {
+  empleados(page: 1, limit: 10, nombre: "juan", departamento: "IT") {
+    totalCount
+    items {
+      id
+      nombre
+      departamento
+      cargo
+    }
+  }
+}
+
+Filtrar por cargo
+
+query {
+  empleados(cargo: "Desarrollador") {
+    totalCount
+    items {
+      id
+      nombre
+      cargo
+    }
+  }
+}
+
+-----------------------MUTACIONES------------
+Crear empleado por ID
+mutation {
+  crearEmpleado(input: {
+    nombre: "SEBASTIAN BECACHESSE"
+    cargo: "ENTRENADOR"
+    departamento: "SELECCION"
+    sueldo: 12000
+  }) {
+    id
+    nombre
+    cargo
+    departamento
+    sueldo    
+  }
+}
+
+Modificar Empleado
+mutation {
+  actualizarEmpleado(
+    id: "690053ff3ae0f2c051a727fb",
+    input: {
+      nombre: "ALEX POZO PACHAR"
+      cargo: "DEVELOPER"
+      departamento: "IT"
+      sueldo: 750.25
+    }
+  ) {
+    id
+    nombre
+    cargo
+    departamento
+    sueldo
+  }
+}
+
+
+eliminar empleado por ID
+mutation {
+  eliminarEmpleado(id: "69011a1613ce9cd6430e4b24")
+}
+
